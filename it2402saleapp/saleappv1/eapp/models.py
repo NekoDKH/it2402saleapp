@@ -4,24 +4,29 @@ from eapp import db, app
 from enum import Enum as RoleEnum
 from flask_login import UserMixin
 
+class BaseModel(db.Model):
+    __abstract__ = True
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+
+
 class UserRoleEnum(RoleEnum):
     ADMIN = 1
     USER = 2
 
-class User(db.Model, UserMixin):
-    id = Column(Integer, primary_key=True, autoincrement=True)
+
+class User(BaseModel, UserMixin):
     name = Column(String(50), nullable=False)
     username = Column(String(50), nullable=False, unique=True)
     password = Column(String(100), nullable=False)
-    avatar = Column(String(100), default='ttps://res.cloudinary.com/dxxwcby8l/image/upload/v1647056401/ipmsmnxjydrhpo21xrd8.jpg')
+    avatar = Column(String(100), default='https://res.cloudinary.com/dxxwcby8l/image/upload/v1646729533/zuur9gzztcekmyfenkfr.jpg')
     user_role = Column(Enum(UserRoleEnum), default=UserRoleEnum.USER)
 
     def __str__(self):
         return self.name
 
 
-class Category(db.Model):
-    id = Column(Integer, primary_key=True, autoincrement=True)
+class Category(BaseModel):
     name = Column(String(50), nullable=False, unique=True)
     products = relationship('Product', backref='category', lazy=True)
 
@@ -29,8 +34,7 @@ class Category(db.Model):
         return self.name
 
 
-class Product(db.Model):
-    id = Column(Integer, primary_key=True, autoincrement=True)
+class Product(BaseModel):
     name = Column(String(50), nullable=False)
     description = Column(Text, nullable=True)
     image = Column(String(100))
@@ -47,11 +51,10 @@ if __name__ == '__main__':
 
         import hashlib
 
-        u = User(name='admin', username='admin',
-                 password=str(hashlib.md5('123456'.encode('utf-8')).hexdigest()), user_role = UserRoleEnum.ADMIN)
+        u = User(name='admin', username='admin', password=str(hashlib.md5('123456'.encode('utf-8')).hexdigest()), user_role=UserRoleEnum.ADMIN)
         db.session.add(u)
         db.session.commit()
-        #
+
         # c1 = Category(name='Mobile')
         # c2 = Category(name='Tablet')
         # c3 = Category(name='Laptop')
@@ -59,7 +62,7 @@ if __name__ == '__main__':
         #
         # db.session.add_all([c1, c2, c3, c4])
         # db.session.commit()
-
+        #
         # products = [{
         #     "id": 1,
         #     "name": "iPhone 7 Plus",
@@ -135,8 +138,7 @@ if __name__ == '__main__':
         # }]
         #
         # for x in products:
-        #     p = Product(name=x['name'], description=x['description'], price=x['price'], image=x['image'],
-        #                 category_id=x['category_id'])
+        #     p = Product(name=x['name'], description=x['description'], price=x['price'], image=x['image'], category_id=x['category_id'])
         #     db.session.add(p)
-
-        db.session.commit()
+        #
+        # db.session.commit()
