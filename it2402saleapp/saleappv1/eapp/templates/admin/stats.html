@@ -2,4 +2,45 @@
 
 {% block body %}
 <h1 class="text-success text-center mt-1">THỐNG KÊ BÁO CÁO</h1>
+<div class="row mt-2">
+  <div class="col-5">
+    <table class="table">
+      <tr>
+        <th>Id</th>
+        <th>Tên sản phẩm</th>
+        <th>Doanh thu</th>
+      </tr>
+      {% for s in revenue_product %}
+      <tr>
+        <td>{{ s[0] }}</td>
+        <td>{{ s[1] }}</td>
+        <td>{{ "{:,}".format(s[2]) }} VNĐ</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="col-7">
+    <canvas id="myChart"></canvas>
+  </div>
+</div>
+
+<div class="row mt-2">
+  <div class="col-5">
+    <table class="table">
+      <tr>
+        <th>Thời gian</th>
+        <th>Doanh thu</th>
+      </tr>
+      {% for s in revenue_time %}
+      <tr>
+        <td>{{ s[0] }}</td>
+        <td>{{ "{:,}".format(s[1]) }} VNĐ</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="col-7">
+    <canvas id="myChart2"></canvas>
+  </div>
+</div>
 {% endblock %}
